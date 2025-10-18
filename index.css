@@ -1,0 +1,214 @@
+body {
+    background-color: #88BFB5;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.container {
+    background-color: #88BFB5;
+    padding: 20px;
+    border-radius: 10px;
+    width: 574px;
+    height: 380px;
+    box-shadow: 5px 5px 8px black;
+}
+
+.settings {
+    display: flex;
+    align-items: center;
+    height: 20%;
+    justify-content: space-between;
+}
+
+input,
+select,
+button {
+    border: none;
+    padding: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 3px 3px 5px black;
+}
+
+input {
+    width: 60px;
+    height: 40px;
+}
+
+select {
+    border: 2px solid #DDDDDD;
+    background-color: #EEEEEE;
+    padding: 10px;
+    transition: 0.4s;
+    font-family: monospace;
+    width: 340px;
+    height: 40px;
+}
+
+select:hover,
+select:focus {
+    background-color: #DDDDDD;
+}
+
+select,
+::picker(select) {
+    appearance: base-select;
+}
+
+::picker(select) {
+    border: none;
+}
+
+select::picker-icon {
+    color: #999999;
+    transition: 0.4s rotate;
+}
+
+select:open::picker-icon {
+    rotate: 180deg;
+}
+
+option {
+    display: flex;
+    justify-content: flex-start;
+
+    border: 2px solid #DDDDDD;
+    background-color: #EEEEEE;
+    padding: 5px 10px;
+    transition: 0.4s;
+}
+
+option:first-of-type {
+    border-radius: 8px 8px 0 0;
+}
+
+option:last-of-type {
+    border-radius: 0 0 8px 8px;
+}
+
+::picker(select) {
+    border-radius: 8px;
+    opacity: 0;
+    transition: all 0.4s allow-discrete;
+}
+
+::picker(select):popover-open {
+    opacity: 1;
+}
+
+@starting-style {
+    ::picker(select):popover-open {
+        opacity: 0;
+    }
+}
+
+option:not(option:last-of-type) {
+    border-bottom: none;
+}
+
+option:nth-of-type(odd) {
+    background: white;
+}
+
+option:hover,
+option:focus {
+    background: #88BFB5;
+}
+
+option:checked {
+    font-weight: bold;
+}
+
+option::checkmark {
+    order: 1;
+    margin-left: auto;
+    content: "🗸";
+}
+
+button {
+    user-select: none;
+    font-family: monospace;
+    font-weight: bold;
+    width: 134px;
+    height: 40px;
+    transition: all 0.3 ease;
+}
+
+button:hover,
+button:focus {
+    background-color: #333;
+    color: #FFF;
+    outline: none;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.color-scheme {
+    display: flex;
+    height: 80%;
+}
+
+.color {
+    width: 20%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.color-code {
+    width: 100%;
+    margin-bottom: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: monospace;
+    font-weight: bold;
+    user-select: none;
+    position: relative;
+    letter-spacing: .2px;
+}
+
+.hex-code,
+.copy {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.2s ease;
+    gap: 1px;
+}
+
+.hex-code {
+    opacity: 1;
+}
+
+.copy {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.color:hover .hex-code {
+    opacity: 0;
+}
+
+.color:hover .copy {
+    opacity: 1;
+}
+
+.dark {
+    color: #000000;
+}
+
+.light {
+    color: #FFFFFF;
+}
